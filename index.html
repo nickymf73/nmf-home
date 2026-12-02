@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMF Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFDF7,#10202f);--ink:light-dark(#1C3D5F,#F2EEE3);--mut:light-dark(#6B8398,#9fb3c6);--card:light-dark(#ffffff,#18304a);
+--sky:#1C7EA8;--skyT:light-dark(#E1F0F7,#16384b);--ind:#3D5FA8;--indT:light-dark(#E4E9F7,#1d2c50);
+--amb:#E8A33D;--ambT:light-dark(#FCF0DC,#3d3018);--plum:#9C4F96;--plumT:light-dark(#F5E8F4,#3a2338);
+--rust:#D2603A;--rustT:light-dark(#FBE7DE,#40261c);--em:#3F9142;--emT:light-dark(#E3F3E4,#1c3a1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,52px)}
+h2{font-size:clamp(24px,3.4vw,30px)}
+h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px);max-width:1180px;margin:0 auto}
+header{background:var(--skyT);border-bottom:2px solid var(--sky)}
+header p{margin:8px 0 0;color:var(--mut);font-size:18px;max-width:60ch}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.toc a{display:inline-block;text-decoration:none;font-weight:800;padding:9px 18px;border-radius:999px;
+  background:var(--t);border:2px solid var(--c)}
+.toc a:hover,.toc a:focus-visible{background:var(--c);color:#fff;outline:none}
+section{margin-bottom:clamp(28px,4vw,48px);scroll-margin-top:16px}
+.sec-head{display:flex;align-items:center;gap:14px;padding-bottom:12px;margin-bottom:18px;border-bottom:3px solid var(--c)}
+.badge{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--t);border:2px solid var(--c)}
+.sec-head .count{margin-left:auto;color:var(--mut);font-weight:700;font-size:15px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:20px;background:var(--t);
+  border:2px solid transparent;text-decoration:none;transition:border-color .15s, transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-2px);outline:none}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.card .go{margin-top:auto;padding-top:8px;font-weight:800;color:var(--c)}
+.empty{padding:18px 20px;border-radius:20px;border:2px dashed var(--c);color:var(--mut);font-style:italic}
+footer{color:var(--mut);font-size:14px;text-align:center;padding-bottom:40px}
+.c1{--c:var(--sky);--t:var(--skyT)}.c2{--c:var(--ind);--t:var(--indT)}.c3{--c:var(--em);--t:var(--emT)}
+.c4{--c:var(--plum);--t:var(--plumT)}.c5{--c:var(--rust);--t:var(--rustT)}.c6{--c:var(--amb);--t:var(--ambT)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="band">
+    <h1>NMF Home</h1>
+    <p>Lambrook School: games, quizzes and revision activities. Pick a section to jump to it.</p>
+    <ul class="toc" id="toc"></ul>
+  </div>
+</header>
+
+<main class="band" id="sections"></main>
+
+<footer>NMF Home · Lambrook School</footer>
+
+<script>
+/* ==========================================================
+   ADD NEW RESOURCES HERE
+   To add something, copy a line like this into the right
+   section's "items" list (keep the commas between items):
+
+   Put each game in its own folder in this repo, with the game
+   saved inside it as index.html. The link is just the folder
+   name followed by a slash.
+
+   { title: "Name of the game", desc: "Short description", link: "folder-name/" },
+   ========================================================== */
+const SECTIONS = [
+  {
+    name: "Year 3 Science", icon: "🌱",
+    items: [
+    ]
+  },
+  {
+    name: "Year 4 Science", icon: "🔬",
+    items: [
+      { title: "Teeth and Eating Revision Games",
+        desc: "Tooth types, carnivores, herbivores and omnivores, structure of a tooth, how cavities form and the digestive system.",
+        link: "teeth-and-eating/" },
+    ]
+  },
+  {
+    name: "Year 4 Geography", icon: "🌍",
+    items: [
+    ]
+  },
+  {
+    name: "Club and Enrichment", icon: "⭐",
+    items: [
+    ]
+  },
+  {
+    name: "Other", icon: "📚",
+    items: [
+    ]
+  },
+];
+/* ========================================================== */
+
+const toc = document.getElementById('toc');
+const main = document.getElementById('sections');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+SECTIONS.forEach((sec, i) => {
+  const cls = 'c' + (i % 6 + 1);
+  const id = sec.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  toc.insertAdjacentHTML('beforeend', `<li><a class="${cls}" href="#${id}">${esc(sec.name)}</a></li>`);
+  const n = sec.items.length;
+  const cards = n
+    ? sec.items.map(it => `<a class="card" href="${esc(it.link)}">
+        <h3>${esc(it.title)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ''}<span class="go">Open →</span></a>`).join('')
+    : `<div class="empty">Resources coming soon.</div>`;
+  main.insertAdjacentHTML('beforeend', `<section id="${id}" class="${cls}">
+    <div class="sec-head"><div class="badge" aria-hidden="true">${sec.icon}</div><h2>${esc(sec.name)}</h2>
+    <span class="count">${n} ${n === 1 ? 'resource' : 'resources'}</span></div>
+    <div class="grid">${cards}</div></section>`);
+});
+</script>
+</body>
